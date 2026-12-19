@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #12121e;
+  --surface: #222236;
+  --surface2: #2b2b44;
+  --text: #f3e9dc;
+  --dim: #c2bede;
+  --border: #4a4a72;
+  --accent: #c1273f;
+  --accent-deep: #8e1224;
+  --gold: #d4a94e;
+  --green: #35d07f;
+  --on-accent: #fff5ea;
+  --radius: 10px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "PingFang HK", "Microsoft JhengHei", sans-serif;
+}
+
+.font-queen {
+  font-family: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Ornate corner-bracket frame panels, like the reference item cards:
+   slate-purple interior, thin slate frame, stepped corner brackets. */
+.pixel-panel {
+  border: 1px solid #4a4a72;
+  box-shadow: inset 0 0 0 1px rgba(10,10,20,0.85), inset 0 1px 0 rgba(200,200,255,0.10), 0 4px 10px rgba(0,0,0,0.55);
+  border-radius: 3px;
+  background-image:
+    linear-gradient(#6a6a9a,#6a6a9a),linear-gradient(#6a6a9a,#6a6a9a),
+    linear-gradient(#6a6a9a,#6a6a9a),linear-gradient(#6a6a9a,#6a6a9a),
+    linear-gradient(#6a6a9a,#6a6a9a),linear-gradient(#6a6a9a,#6a6a9a),
+    linear-gradient(#6a6a9a,#6a6a9a),linear-gradient(#6a6a9a,#6a6a9a);
+  background-size: 12px 2px,2px 12px,12px 2px,2px 12px,12px 2px,2px 12px,12px 2px,2px 12px;
+  background-position: 3px 3px,3px 3px,calc(100% - 3px) 3px,calc(100% - 3px) 3px,3px calc(100% - 3px),3px calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) calc(100% - 3px);
+  background-repeat: no-repeat;
+}
+.ornate-img {
+  border: 1px solid #4a4a72;
+  box-shadow: inset 0 0 0 1px rgba(10,10,20,0.8), 0 3px 8px rgba(0,0,0,0.6);
+  border-radius: 3px;
+  background: #23233a;
+}
+
+.pixel-btn {
+  border: 1px solid rgba(10,10,20,0.85);
+  box-shadow: inset 0 1px 0 rgba(220,220,255,0.16), inset 0 -2px 0 rgba(0,0,0,0.35), 0 3px 6px rgba(0,0,0,0.55);
+  border-radius: 3px;
+  transition: transform 60ms steps(2), box-shadow 60ms steps(2), filter 60ms;
+}
+.pixel-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.pixel-btn:disabled {
+  filter: grayscale(0.6) brightness(0.7);
+}
+
+@keyframes pixel-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.25; }
+}
+.pixel-blink {
+  animation: pixel-blink 1s steps(1) infinite;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-up {
+  animation: sheet-up 140ms steps(4);
+}
+
+/* Room-panel occupant: drifts between spots inside the room scene
+   with a gentle bob; the artwork flips to face the drift direction
+   (the --face custom property carries the art's native facing, so
+   scaleX(var(--face)) reads as walking right). The name/activity
+   chip rides the drift but never mirrors. */
+@keyframes occupant-drift {
+  0%, 100% { transform: translateX(-14px) translateY(0); }
+  25% { transform: translateX(0) translateY(-3px); }
+  50% { transform: translateX(14px) translateY(0); }
+  75% { transform: translateX(0) translateY(-3px); }
+}
+@keyframes occupant-face {
+  0%, 46% { transform: translateX(-50%) scaleX(var(--face, 1)); }
+  50%, 96% { transform: translateX(-50%) scaleX(calc(var(--face, 1) * -1)); }
+  100% { transform: translateX(-50%) scaleX(var(--face, 1)); }
+}
+.occupant-drift {
+  animation: occupant-drift 5.2s ease-in-out infinite;
+}
+.occupant-face {
+  animation: occupant-face 5.2s ease-in-out infinite;
+}
+
+/* Installed equipment prop pops into the room scene on purchase. */
+@keyframes equip-pop {
+  0% { transform: translateY(10px) scale(0.82); opacity: 0; }
+  60% { transform: translateY(-2px) scale(1.04); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.equip-pop {
+  animation: equip-pop 340ms ease-out;
+}
+
+/* Activity pose change: new illustration fades in over the old. */
+@keyframes pose-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pose-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.pose-fade {
+  animation: pose-fade 380ms ease-out;
+}
+.pose-fade-out {
+  animation: pose-fade-out 380ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-blink, .sheet-up, .occupant-drift, .occupant-face, .pose-fade, .pose-fade-out, .equip-pop { animation: none; }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
+
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }

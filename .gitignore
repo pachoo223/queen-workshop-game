@@ -1,0 +1,4 @@
+node_modules/
+dist/
+src/assets/*.webp
+.DS_Store
